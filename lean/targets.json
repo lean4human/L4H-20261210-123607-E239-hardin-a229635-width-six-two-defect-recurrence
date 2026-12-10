@@ -24,6 +24,30 @@
           "value": "该递推可由这类有限条带染色的前 30 项计数算出后续各项。"
         }
       },
+      "review": {
+        "boundary_cases": "The sequence starts at one. At the first recurrence index 31 all lagged arguments lie from 4 through 30. The finite strip has free boundaries.",
+        "correspondence": {
+          "conclusion": "The integer equality gives the literal count at n as the signed sum of the counts at the previous 27 lags.",
+          "correspondence": "Every index in the Lean goal is positive. The zero-based Fin 27 index shifts by one, and the signed coefficients match term by term.",
+          "definitions": "The grid has six columns and three available colours. Defects are monochromatic horizontal or adjacent-row diagonal bonds. The canonical colour order is row-major.",
+          "hypotheses": "Only in-range cells are joined. The count requires exactly two defects and the canonical colour rule. The sole premise on the recurrence index is n at least 31.",
+          "reviewer": "site-review-EUWhEoQPsk7tix50E6rfX1q77JncEPDcVqXhm-R3Td0",
+          "scope": "The recurrence concerns width six and two defects for A229635. Minimal order and the first row and column of A229637 remain separate questions.",
+          "source_statement": "OEIS A229635 revision 7 gives the array count in NAME, the empirical recurrence in FORMULA, and the initial index in OFFSET."
+        },
+        "dependencies": "Target.lean imports Mathlib and defines the mathematical inputs locally. The separate solution cites TrureTuring at a fixed revision.",
+        "domains": "Natural row counts and finite cell coordinates define the arrays. The three colour labels are Fin 3 and the recurrence is evaluated in Int.",
+        "evidence": {
+          "audit_sha256": "b54c7c71e6a6c5dcbac5b32e6d6ba7f41b4603b328c90bb5ca3a2e1741333990",
+          "owner_pull_request": 1,
+          "proposal_sha256": "08c4f1adbc45eabdbdd0c25709c5f55ffbaa9c361e7bd25a486e720d0a5a236b"
+        },
+        "nonvacuity": "There are infinitely many admitted recurrence indices. The canonical row 0, 0, 0, 1, 0, 1 gives a counted array with two defects.",
+        "preparer": "site-publication-8f5ada07506a62e793061dd7c02326b785d0101f",
+        "reviewer": "site-review-EUWhEoQPsk7tix50E6rfX1q77JncEPDcVqXhm-R3Td0",
+        "source_sha256": "042c18ee8c6d6c7a244115aa37a4c452bec444c5c15c70300b7e1b55ec5a30c2",
+        "target_digest": "99f7a292c030b07c43f82109a1ee2ef87edad4243825b2367b245b7426c5f3d7"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "8f5ada07506a62e793061dd7c02326b785d0101f",
         "sha256": "042c18ee8c6d6c7a244115aa37a4c452bec444c5c15c70300b7e1b55ec5a30c2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "99f7a292c030b07c43f82109a1ee2ef87edad4243825b2367b245b7426c5f3d7"
     }
   }
