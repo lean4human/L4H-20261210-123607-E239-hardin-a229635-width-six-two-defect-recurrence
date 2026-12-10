@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The total Lean count also accepts zero rows. Every term of the recurrence has at least four rows.",
+      "clause": "count-domain",
+      "conclusion": "Taking the cardinality of the filtered Finset of functions gives the number of actual arrays that obey the stated rules.",
+      "definitions": "The elements of Fin n × Fin k are the cell coordinates, and each cell value belongs to Fin 3.",
+      "dependencies": "Finset.univ enumerates all functions on a finite grid and supplies the domain for the subsequent filter.",
+      "hypotheses": "The statement specializes the width to six through both occurrences of hardinA229635Count at width 6 in the target.",
+      "nonvacuity": "For one row the array 0, 0, 0, 1, 0, 1 satisfies the rules and witnesses that the count can be positive.",
+      "quantifiers": "The count is defined at each positive integer index, and the recurrence later quantifies over a natural-number tail.",
+      "scope_and_credit": "The array domain is Hardin’s OEIS A229635 NAME at line 157. The recurrence uses this same domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The column range prevents wrapping and the row recursion has no step after the final row. Vertical same-column edges are excluded.",
+      "clause": "free-boundary-bonds",
+      "conclusion": "One horizontal orientation and two inter-row orientations implement the three bond families.",
+      "definitions": "The horizontal filter uses the column one step to the right. The between-row filter uses one step in either column direction.",
+      "dependencies": "hardinA229635Horizontal and hardinA229635Between feed hardinA229635TailDefects, which visits successive rows once.",
+      "hypotheses": "Finite column indices and recursion through consecutive rows enforce the in-range endpoint condition at every boundary.",
+      "nonvacuity": "A width-six row has five horizontal bonds. Consecutive width-six rows share ten diagonal bonds.",
+      "quantifiers": "The definitions apply to every row and every successive pair of rows, with all referenced cells in the grid.",
+      "scope_and_credit": "The three families instantiate the words horizontally, diagonally and antidiagonally in Hardin’s NAME at line 157.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a single-row array the between-row contribution is zero and horizontal bonds still count.",
+      "clause": "exactly-two",
+      "conclusion": "The cardinality counts precisely the arrays with two same-colour bonds in total and the required row-major order.",
+      "definitions": "hardinA229635BondDefects filters the bonds by equality of the endpoint colours and counts the retained bonds.",
+      "dependencies": "The total uses hardinA229635Defects, whose horizontal and diagonal contributions count each permitted bond once.",
+      "hypotheses": "The defect total must equal two, and the canonical colour rule is a second conjunct of the same finite filter.",
+      "nonvacuity": "The canonical row 0, 0, 0, 1, 0, 1 has its first two horizontal bonds monochromatic and its other bonds bichromatic.",
+      "quantifiers": "Every counted array must satisfy one equality on the total number of defects across all rows and adjacent row pairs.",
+      "scope_and_credit": "Hardin’s NAME at line 157 specifies exactly two mistakes across the whole array.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A first cell with a positive colour would require a preceding cell. Any nonempty canonical array starts with colour zero.",
+      "clause": "row-major-first-occurrence",
+      "conclusion": "The filter selects the actual arrays whose first occurrences introduce colours in row-major 0, 1, 2 order.",
+      "definitions": "The lifted order through finProdFinEquiv has row-major rank k times the row index plus the column index.",
+      "dependencies": "Canonical uses the lifted strict order and the decidable instance enables the predicate in Finset.filter.",
+      "hypotheses": "The condition constrains the labels present in the array and permits a final segment of the labels to be unused.",
+      "nonvacuity": "The row 0, 0, 0, 1, 0, 1 shows that an array using only labels zero and one can still have exactly two defects.",
+      "quantifiers": "For every cell i and every label b smaller than the colour at i, some strictly earlier cell j must carry b.",
+      "scope_and_credit": "The first-occurrence rule comes from Hardin’s row-major 0..2 language at line 157. The archive explains it at line 28.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first required index 31, lag arguments run from 30 to 4, so no Nat subtraction truncates.",
+      "clause": "threshold",
+      "conclusion": "For every natural n meeting the lower bound, the equality between the literal count and the full lagged sum is asserted.",
+      "definitions": "The index n measures the number of rows. The coefficient arithmetic and the equality are over the integers.",
+      "dependencies": "The threshold keeps every recurrence argument positive, consistent with the initial index in OFFSET.",
+      "hypotheses": "The lower bound 31 is the sole recurrence premise and imposes no upper cutoff from the finite table.",
+      "nonvacuity": "The index 31 satisfies the premise, and each larger natural number supplies another instance of the target.",
+      "quantifiers": "The universal quantifier ranges over natural n. In that domain n greater than 30 is equivalent to n at least 31.",
+      "scope_and_credit": "The cutoff is part of Hardin’s empirical FORMULA at line 166. Minimal order is a separate archive follow-up.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoint indices of Fin 27 give lag one and lag 27. At n equal to 31 they use a(30) and a(4).",
+      "clause": "integer-recurrence",
+      "conclusion": "The left side is the literal count at n. The right side sums each signed coefficient times the count at its matching lower index.",
+      "definitions": "Each count is cast from Nat to Int. The expression j.val + 1 converts a zero-based index into its mathematical lag.",
+      "dependencies": "The equality depends on hardinA229635Count and hardinA229635Coefficients. Signed multiplication takes place in Int.",
+      "hypotheses": "The bound 31 ≤ n keeps each referenced argument within the positive OEIS domain and makes Nat subtraction exact.",
+      "nonvacuity": "The lag binder has 27 elements even at the first permitted index, and every one of the 27 counts is defined.",
+      "quantifiers": "For every permitted n, the finite sum uses each of the 27 lags once. The Lean binder has values zero to 26.",
+      "scope_and_credit": "Hardin’s FORMULA at line 166 supplies this equality. The fixed TrureTuring result later proves the same direction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first coefficient is positive 54 at lag one and the last is negative 125 at lag 27.",
+      "clause": "signed-coefficients",
+      "conclusion": "All 27 signed coefficients match the source term by term when the zero-based positions are converted to their lags.",
+      "definitions": "The coefficient vector records the signed integers in increasing lag order, with Lean codomain ℤ.",
+      "dependencies": "The sum takes coefficient j times the count at n minus the full lag j.val + 1, with the count cast to Int.",
+      "hypotheses": "Each signed term from the source must occur in the vector with its original sign at the corresponding lag.",
+      "nonvacuity": "The vector supplies a definite nonzero coefficient at every lag in the range, including the first and last.",
+      "quantifiers": "Each mathematical lag from one through 27 has one coefficient, indexed by its zero-based position in Fin 27.",
+      "scope_and_credit": "Hardin’s FORMULA at line 166 supplies all coefficients. The separate question of least order is outside this clause.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "08c4f1adbc45eabdbdd0c25709c5f55ffbaa9c361e7bd25a486e720d0a5a236b",
+  "repository": "lean4human/L4H-20261210-123607-E239-hardin-a229635-width-six-two-defect-recurrence",
+  "reviewer_operation": "site-review-EUWhEoQPsk7tix50E6rfX1q77JncEPDcVqXhm-R3Td0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README, Target.lean and the decoded publication statements account for the full OEIS A229635 claim. NAME fixes the size, palette, bond set, exact defect count and row-major rule. OFFSET starts the sequence at one. FORMULA supplies the signed equality for every n greater than 30, with all 27 coefficients and their indexed lags. The listed values and examples are context. The reference to column six of A229637 imposes no additional premise on the recurrence.",
+  "source_digest": "042c18ee8c6d6c7a244115aa37a4c452bec444c5c15c70300b7e1b55ec5a30c2",
+  "target_id": "proposition"
+}
