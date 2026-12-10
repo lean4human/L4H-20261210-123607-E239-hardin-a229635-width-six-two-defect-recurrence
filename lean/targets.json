@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-123607-E239-hardin-a229635-width-six-two-defect-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $n\\ge 1$, let $a(n)$ count the $n\\times 6$ arrays with entries in $\\{0,1,2\\}$ that satisfy the following rules. The bonds are the pairs below for which both cells lie in the array. There are exactly two bonds whose endpoints have the same colour.\n\n$$\n(i,j)\\leftrightarrow(i,j+1),\\qquad\n(i,j)\\leftrightarrow(i+1,j+1),\\qquad\n(i,j+1)\\leftrightarrow(i+1,j).\n$$\n\nScan the cells from left to right within each row, taking the rows from top to bottom. Whenever a colour appears, each smaller colour must already have appeared. Some colours may be unused.\n\nHardin’s empirical formula asserts that for every natural number $n\\ge31$, the following equality holds in $\\mathbb{Z}$.\n\n$$a(n)=\\sum_{j=1}^{27} c_j\\,a(n-j).$$\n\nThe coefficients, in increasing order of lag, are\n\n$$\n\\begin{aligned}\n(c_1,\\ldots,c_{27}) = (&54,-1140,11637,-54252,33192,658756,\\\\\n &-1921212,-1566516,12850374,-7108644,-35018232,\\\\\n &43506046,38500440,-85687812,-200796,75241308,\\\\\n &-31685592,-25769200,20878068,213348,-3655770,\\\\\n &608916,230904,-61761,-2790,1800,-125).\n\\end{aligned}\n$$",
+          "title": "Hardin’s OEIS A229635 recurrence for width-six colourings with two defects",
+          "value": "The recurrence computes all later values from the first 30 counts of these finite-strip colourings."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge1$，令 $a(n)$ 为满足以下条件的 $n\\times6$ 数组的个数，数组元素取自 $\\{0,1,2\\}$。只对下列两个格点均位于数组内的情形连边。恰有两条边的两个端点同色。\n\n$$\n(i,j)\\leftrightarrow(i,j+1),\\qquad\n(i,j)\\leftrightarrow(i+1,j+1),\\qquad\n(i,j+1)\\leftrightarrow(i+1,j).\n$$\n\n按从上到下的行序扫描，每行从左向右。每当遇到一种颜色时，编号比它小的颜色都必须已经出现。允许有未使用的颜色。\n\nHardin 的经验公式断言，对每个自然数 $n\\ge31$，下式在 $\\mathbb{Z}$ 中成立。\n\n$$a(n)=\\sum_{j=1}^{27} c_j\\,a(n-j).$$\n\n各系数按滞后阶数递增排列。\n\n$$\n\\begin{aligned}\n(c_1,\\ldots,c_{27}) = (&54,-1140,11637,-54252,33192,658756,\\\\\n &-1921212,-1566516,12850374,-7108644,-35018232,\\\\\n &43506046,38500440,-85687812,-200796,75241308,\\\\\n &-31685592,-25769200,20878068,213348,-3655770,\\\\\n &608916,230904,-61761,-2790,1800,-125).\n\\end{aligned}\n$$",
+          "title": "Hardin 的宽度为 6 且恰有两处缺陷的染色计数递推猜想（OEIS A229635）",
+          "value": "该递推可由这类有限条带染色的前 30 项计数算出后续各项。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "OEIS A229635, revision #7 (27 April 2021), the sole FORMULA (%F), beginning “Empirical: a(n) = 54*a(n-1)” and ending “for n > 30.” The count is defined in NAME (%N), with offset one in %O.",
+        "path": "README.md",
+        "prior_credit": "The OEIS entry credits R. H. Hardin and describes the recurrence as empirical. The fixed TrureTuring declaration D5.S3.StatisticalMechanics.Potts.CrossedStripDefectsWide.P5b.HardinA229635.result proves all 27 signed lags of this recurrence for the literal width-six count at every index n ≥ 31.",
+        "revision": "8f5ada07506a62e793061dd7c02326b785d0101f",
+        "sha256": "042c18ee8c6d6c7a244115aa37a4c452bec444c5c15c70300b7e1b55ec5a30c2"
+      },
+      "state": "preparing",
+      "target_digest": "99f7a292c030b07c43f82109a1ee2ef87edad4243825b2367b245b7426c5f3d7"
+    }
+  }
 }
