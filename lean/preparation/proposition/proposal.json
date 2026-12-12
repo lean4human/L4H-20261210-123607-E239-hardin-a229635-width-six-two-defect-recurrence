@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $n\\ge 1$, let $a(n)$ count the $n\\times 6$ arrays with entries in $\\{0,1,2\\}$ that satisfy the following rules.",
+      "id": "count-domain",
+      "lean_fragment": "fun A : Fin n × Fin k → Fin 3 =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The bonds are the pairs below for which both cells lie in the array. There are exactly two bonds whose endpoints have the same colour.\n\n$$\n(i,j)\\leftrightarrow(i,j+1),\\qquad\n(i,j)\\leftrightarrow(i+1,j+1),\\qquad\n(i,j+1)\\leftrightarrow(i+1,j).\n$$",
+      "id": "free-boundary-bonds",
+      "lean_fragment": "e.2.val = e.1.val + 1 ∨ e.1.val = e.2.val + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "There are exactly two bonds whose endpoints have the same colour.",
+      "id": "exactly-two",
+      "lean_fragment": "(List.ofFn fun i j => A (i, j)) = 2 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Scan the cells from left to right within each row, taking the rows from top to bottom. Whenever a colour appears, each smaller colour must already have appeared. Some colours may be unused.",
+      "id": "row-major-first-occurrence",
+      "lean_fragment": "∀ i b, b < A i → ∃ j, j < i ∧ A j = b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Hardin’s empirical formula asserts that for every natural number $n\\ge31$, the following equality holds in $\\mathbb{Z}$.",
+      "id": "threshold",
+      "lean_fragment": "∀ n : ℕ, 31 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$a(n)=\\sum_{j=1}^{27} c_j\\,a(n-j).$$",
+      "id": "integer-recurrence",
+      "lean_fragment": "(hardinA229635Count n 6 : ℤ) =\n      ∑ j : Fin 27, hardinA229635Coefficients j *\n        (hardinA229635Count (n - (j.val + 1)) 6 : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The coefficients, in increasing order of lag, are\n\n$$\n\\begin{aligned}\n(c_1,\\ldots,c_{27}) = (&54,-1140,11637,-54252,33192,658756,\\\\\n &-1921212,-1566516,12850374,-7108644,-35018232,\\\\\n &43506046,38500440,-85687812,-200796,75241308,\\\\\n &-31685592,-25769200,20878068,213348,-3655770,\\\\\n &608916,230904,-61761,-2790,1800,-125).\n\\end{aligned}\n$$",
+      "id": "signed-coefficients",
+      "lean_fragment": "def hardinA229635Coefficients : Fin 27 → ℤ :=\n  ![54, -1140, 11637, -54252, 33192, 658756, -1921212, -1566516, 12850374,\n    -7108644, -35018232, 43506046, 38500440, -85687812, -200796, 75241308,\n    -31685592, -25769200, 20878068, 213348, -3655770, 608916, 230904,\n    -61761, -2790, 1800, -125]",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8f5ada07506a62e793061dd7c02326b785d0101f",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean target defines the literal finite array count and states Hardin’s entire signed 27-lag recurrence for every natural index at least 31.",
+      "credit": "R. H. Hardin is credited for OEIS A229635 on 27 September 2013. Revision 7 presents the recurrence as empirical. The fixed TrureTuring declaration supplies the later formal proof.",
+      "motivation": "The recurrence gives exact later counts of the width-six strip colourings from the first thirty counts.",
+      "statement": "For each integer $n\\ge 1$, let $a(n)$ count the $n\\times 6$ arrays with entries in $\\{0,1,2\\}$ that satisfy the following rules. The bonds are the pairs below for which both cells lie in the array. There are exactly two bonds whose endpoints have the same colour.\n\n$$\n(i,j)\\leftrightarrow(i,j+1),\\qquad\n(i,j)\\leftrightarrow(i+1,j+1),\\qquad\n(i,j+1)\\leftrightarrow(i+1,j).\n$$\n\nScan the cells from left to right within each row, taking the rows from top to bottom. Whenever a colour appears, each smaller colour must already have appeared. Some colours may be unused.\n\nHardin’s empirical formula asserts that for every natural number $n\\ge31$, the following equality holds in $\\mathbb{Z}$.\n\n$$a(n)=\\sum_{j=1}^{27} c_j\\,a(n-j).$$\n\nThe coefficients, in increasing order of lag, are\n\n$$\n\\begin{aligned}\n(c_1,\\ldots,c_{27}) = (&54,-1140,11637,-54252,33192,658756,\\\\\n &-1921212,-1566516,12850374,-7108644,-35018232,\\\\\n &43506046,38500440,-85687812,-200796,75241308,\\\\\n &-31685592,-25769200,20878068,213348,-3655770,\\\\\n &608916,230904,-61761,-2790,1800,-125).\n\\end{aligned}\n$$",
+      "title": "Hardin’s OEIS A229635 recurrence for width-six colourings with two defects"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题直接定义合乎行优先颜色引入规则的实际数组计数，并完整陈述所有自然数 n ≥ 31 时含 27 个有符号滞后项的递推。",
+      "credit": "OEIS A229635 的条目署名为 R. H. Hardin，日期为 2013 年 9 月 27 日。第 7 版将递推标为经验公式，后续形式化证明归于固定提交中的 TrureTuring 声明。",
+      "motivation": "该递推可由前 30 项计数确定后续各项，计数对象为宽度为 6 且恰有两条同色边的条带染色。",
+      "statement": "对每个整数 $n\\ge1$，令 $a(n)$ 为满足以下条件的 $n\\times6$ 数组的个数，数组元素取自 $\\{0,1,2\\}$。只对下列两个格点均位于数组内的情形连边。恰有两条边的两个端点同色。\n\n$$\n(i,j)\\leftrightarrow(i,j+1),\\qquad\n(i,j)\\leftrightarrow(i+1,j+1),\\qquad\n(i,j+1)\\leftrightarrow(i+1,j).\n$$\n\n按从上到下的行序扫描，每行从左向右。每当遇到一种颜色时，编号比它小的颜色都必须已经出现。允许有未使用的颜色。\n\nHardin 的经验公式断言，对每个自然数 $n\\ge31$，下式在 $\\mathbb{Z}$ 中成立。\n\n$$a(n)=\\sum_{j=1}^{27} c_j\\,a(n-j).$$\n\n各系数按滞后阶数递增排列。\n\n$$\n\\begin{aligned}\n(c_1,\\ldots,c_{27}) = (&54,-1140,11637,-54252,33192,658756,\\\\\n &-1921212,-1566516,12850374,-7108644,-35018232,\\\\\n &43506046,38500440,-85687812,-200796,75241308,\\\\\n &-31685592,-25769200,20878068,213348,-3655770,\\\\\n &608916,230904,-61761,-2790,1800,-125).\n\\end{aligned}\n$$",
+      "title": "Hardin 的宽度为 6 且恰有两处缺陷的染色计数递推猜想（OEIS A229635）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-123607-E239-hardin-a229635-width-six-two-defect-recurrence",
+  "review_scope": {
+    "boundary_cases": "The sequence starts at one. At the first recurrence index 31 all lagged arguments lie from 4 through 30. The finite strip has free boundaries.",
+    "correspondence": {
+      "conclusion": "The integer equality gives the literal count at n as the signed sum of the counts at the previous 27 lags.",
+      "correspondence": "Every index in the Lean goal is positive. The zero-based Fin 27 index shifts by one, and the signed coefficients match term by term.",
+      "definitions": "The grid has six columns and three available colours. Defects are monochromatic horizontal or adjacent-row diagonal bonds. The canonical colour order is row-major.",
+      "hypotheses": "Only in-range cells are joined. The count requires exactly two defects and the canonical colour rule. The sole premise on the recurrence index is n at least 31.",
+      "reviewer": "site-review-EUWhEoQPsk7tix50E6rfX1q77JncEPDcVqXhm-R3Td0",
+      "scope": "The recurrence concerns width six and two defects for A229635. Minimal order and the first row and column of A229637 remain separate questions.",
+      "source_statement": "OEIS A229635 revision 7 gives the array count in NAME, the empirical recurrence in FORMULA, and the initial index in OFFSET."
+    },
+    "dependencies": "Target.lean imports Mathlib and defines the mathematical inputs locally. The separate solution cites TrureTuring at a fixed revision.",
+    "domains": "Natural row counts and finite cell coordinates define the arrays. The three colour labels are Fin 3 and the recurrence is evaluated in Int.",
+    "nonvacuity": "There are infinitely many admitted recurrence indices. The canonical row 0, 0, 0, 1, 0, 1 gives a counted array with two defects.",
+    "preparer": "site-publication-8f5ada07506a62e793061dd7c02326b785d0101f",
+    "reviewer": "site-review-EUWhEoQPsk7tix50E6rfX1q77JncEPDcVqXhm-R3Td0",
+    "source_sha256": "042c18ee8c6d6c7a244115aa37a4c452bec444c5c15c70300b7e1b55ec5a30c2",
+    "target_digest": "99f7a292c030b07c43f82109a1ee2ef87edad4243825b2367b245b7426c5f3d7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "OEIS A229635, revision #7 (27 April 2021), the sole FORMULA (%F), beginning “Empirical: a(n) = 54*a(n-1)” and ending “for n > 30.” The count is defined in NAME (%N), with offset one in %O.",
+    "path": "README.md",
+    "prior_credit": "The OEIS entry credits R. H. Hardin and describes the recurrence as empirical. The fixed TrureTuring declaration D5.S3.StatisticalMechanics.Potts.CrossedStripDefectsWide.P5b.HardinA229635.result proves all 27 signed lags of this recurrence for the literal width-six count at every index n ≥ 31.",
+    "revision": "8f5ada07506a62e793061dd7c02326b785d0101f",
+    "sha256": "042c18ee8c6d6c7a244115aa37a4c452bec444c5c15c70300b7e1b55ec5a30c2"
+  },
+  "source_digest": "042c18ee8c6d6c7a244115aa37a4c452bec444c5c15c70300b7e1b55ec5a30c2",
+  "sources": {
+    "README.md": {
+      "sha256": "042c18ee8c6d6c7a244115aa37a4c452bec444c5c15c70300b7e1b55ec5a30c2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- Horizontal bonds within a row, recorded by their column indices. -/\ndef hardinA229635Horizontal (k : ℕ) : Finset (Fin k × Fin k) :=\n  Finset.univ.filter fun e => e.2.val = e.1.val + 1\n\n/-- Diagonal and antidiagonal bonds, recorded by the upper and lower column indices. -/\ndef hardinA229635Between (k : ℕ) : Finset (Fin k × Fin k) :=\n  Finset.univ.filter fun e => e.2.val = e.1.val + 1 ∨ e.1.val = e.2.val + 1\n\ndef hardinA229635BondDefects {q k : ℕ} (edges : Finset (Fin k × Fin k))\n    (upper lower : Fin k → Fin q) : ℕ :=\n  (edges.filter fun e => upper e.1 = lower e.2).card\n\ndef hardinA229635TailDefects {q k : ℕ} (H V : Finset (Fin k × Fin k)) :\n    (Fin k → Fin q) → List (Fin k → Fin q) → ℕ\n  | _, [] => 0\n  | r, t :: ts => hardinA229635BondDefects V r t + hardinA229635BondDefects H t t +\n      hardinA229635TailDefects H V t ts\n\ndef hardinA229635Defects {q k : ℕ} (H V : Finset (Fin k × Fin k)) :\n    List (Fin k → Fin q) → ℕ\n  | [] => 0\n  | r :: rs => hardinA229635BondDefects H r r + hardinA229635TailDefects H V r rs\n\n/-- Each smaller colour must already occur before a cell of a given colour. -/\ndef hardinA229635Canonical {C : Type*} [LT C] {q : ℕ} (A : C → Fin q) : Prop :=\n  ∀ i b, b < A i → ∃ j, j < i ∧ A j = b\n\ninstance hardinA229635ArrayCanonicalDecidable {n k : ℕ} :\n    DecidablePred fun A : Fin n × Fin k → Fin 3 =>\n      @hardinA229635Canonical (Fin n × Fin k)\n        (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 A :=\n  fun _ => by unfold hardinA229635Canonical; infer_instance\n\n/-- The count of row-major canonical arrays with exactly two monochromatic bonds. -/\ndef hardinA229635Count (n k : ℕ) : ℕ :=\n  (Finset.univ.filter fun A : Fin n × Fin k → Fin 3 =>\n    hardinA229635Defects (hardinA229635Horizontal k) (hardinA229635Between k)\n      (List.ofFn fun i j => A (i, j)) = 2 ∧\n    (@hardinA229635Canonical (Fin n × Fin k)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 A)).card\n\n/-- Entry `j` is the coefficient of lag `j.val + 1`. -/\ndef hardinA229635Coefficients : Fin 27 → ℤ :=\n  ![54, -1140, 11637, -54252, 33192, 658756, -1921212, -1566516, 12850374,\n    -7108644, -35018232, 43506046, 38500440, -85687812, -200796, 75241308,\n    -31685592, -25769200, 20878068, 213348, -3655770, 608916, 230904,\n    -61761, -2790, 1800, -125]\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 31 ≤ n →\n    (hardinA229635Count n 6 : ℤ) =\n      ∑ j : Fin 27, hardinA229635Coefficients j *\n        (hardinA229635Count (n - (j.val + 1)) 6 : ℤ)\n",
+    "state": "preparing",
+    "target_digest": "99f7a292c030b07c43f82109a1ee2ef87edad4243825b2367b245b7426c5f3d7"
+  },
+  "target_id": "proposition"
+}
